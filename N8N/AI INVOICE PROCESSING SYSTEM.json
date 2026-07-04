@@ -1,0 +1,282 @@
+{
+  "name": "AI INVOICE PROCESSING SYSTEM",
+  "nodes": [
+    {
+      "parameters": {
+        "resource": "extract",
+        "binaryPropertyName": "invoice",
+        "docName": "={{ $json[\"Invoice:\"][0].filename }}",
+        "advancedOptions": {}
+      },
+      "type": "n8n-nodes-pdf4me.PDF4me",
+      "typeVersion": 1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "7f1fd4ee-2367-46c4-a027-49e435491891",
+      "name": "Extract resources",
+      "credentials": {
+        "pdf4meApi": {
+          "id": "DROelDg7fTTEwIkH",
+          "name": "PDF4ME account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=create the output the json in this format for the texts provided:\n{\n  \"vendor_name\": \"\",\n  \"invoice_number\": \"\",\n  \"invoice_date\": \"\",\n  \"due_date\": \"\",\n  \"purchase_order\": \"\",\n  \"currency\": \"\",\n  \"subtotal\": 0,\n  \"tax\": 0,\n  \"discount\": 0,\n  \"shipping_cost\": 0,\n  \"total_amount\": 0,\n  \"payment_status\": \"\",\n  \"payment_method\": \"\",\n  \"bill_to\": \"\",\n  \"invoice_summary\": \"\"\n} by extracting from the text provided below\nRules:\n- Do not include markdown.\n- Do not include explanations.\n- If a field is not present in the invoice, return an empty string (\"\") for text fields or 0 for numeric fields.\n- Return only valid JSON.\n {{ $json.texts }}",
+        "options": {
+          "systemMessage": "Act like a professional invoice analyzer who analyzes the texts provided and provided the output as per user need by being precisely analyzing every step and providing the required data for the user in the requested format by the user"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        416,
+        0
+      ],
+      "id": "9ae62fac-a0fb-495d-982d-997c82d44c09",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        288,
+        208
+      ],
+      "id": "bdc5d899-506a-4ef6-a8d2-e0cb00c9a7e5",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "S56bwQpS4qdK57Gu",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const output = $input.first().json.output;\n\n// Remove markdown if present\nconst clean = output\n  .replace(/```json/g, \"\")\n  .replace(/```/g, \"\")\n  .trim();\n\n// Parse JSON\nconst invoice = JSON.parse(clean);\n\n// Return structured JSON\nreturn [\n  {\n    json: {\n      vendor_name: invoice.vendor_name,\n      invoice_number: invoice.invoice_number,\n      invoice_date: invoice.invoice_date,\n      due_date: invoice.due_date,\n      currency: invoice.currency,\n      subtotal: invoice.subtotal,\n      tax: invoice.tax,\n      discount: invoice.discount,\n      total_amount: invoice.total_amount,\n      payment_status: invoice.payment_status,\n      bill_to: invoice.bill_to,\n      invoice_summary: invoice.invoice_summary\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        768,
+        0
+      ],
+      "id": "c65bba93-df05-4034-b9bb-de85bda94146",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=create a report for the following structure as follow:Generate an invoice processing report using the following information.\n\nVendor Name:\n{{ $json.vendor_name }}\n\nInvoice Number:\n{{ $json.invoice_number }}\n\nInvoice Date:\n{{ $json.invoice_date }}\n\nDue Date:\n{{ $json.due_date }}\n\nCurrency:\n{{ $json.currency }}\n\nSubtotal:\n{{ $json.subtotal }}\n\nTax:\n{{ $json.tax }}\n\nDiscount:\n{{ $json.discount }}\n\nTotal Amount:\n{{ $json.total_amount }}\n\nPayment Status:\n{{ $json.payment_status }}\n\nBill To:\n{{ $json.bill_to }}\n\nInvoice Summary:\n{{ $json.invoice_summary }}\n\nGenerate the report using this exact structure.\n\nInvoice Processing Report\n\nInvoice Overview\n- Vendor Name:\n- Invoice Number:\n- Invoice Date:\n- Due Date:\n\nFinancial Details\n- Currency:\n- Subtotal:\n- Tax:\n- Discount:\n- Total Amount:\n\nBilling Information\n- Bill To:\n- Payment Status:\n\nInvoice Summary\n(Write the invoice summary here.)\n\nConclusion\nState whether the invoice has been processed successfully and mention the payment status. ",
+        "options": {
+          "systemMessage": "You are a professional finance assistant.\n\nYour task is to generate a clear, concise, and professional invoice processing report based only on the extracted invoice details provided.\n\nRules:\n- Use only the provided information.\n- Do not invent missing values.\n- If a field is empty, write \"Not Available\".\n- Keep the report professional and easy to read.\n- Do not use markdown or code blocks.\n- Return only the report."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        976,
+        0
+      ],
+      "id": "f51fa308-6c74-4a4e-89a5-6e68738ff646",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        848,
+        208
+      ],
+      "id": "2783fa24-87f3-4131-8e84-f388d8361a87",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "S56bwQpS4qdK57Gu",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.email }}",
+        "subject": "=INVOICE SUMMARY",
+        "emailType": "text",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1328,
+        0
+      ],
+      "id": "a7b904d8-7abd-4251-958d-7570e98bc4e8",
+      "name": "Send a message",
+      "webhookId": "3e704db8-ea76-40a2-aff3-64187e57f6c7",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "s2Xpo6bQ6Rar5YSc",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "= {{ $('AI Agent').item.json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1536,
+        0
+      ],
+      "id": "a1ac7994-b041-49ea-808c-c33dff9cd282",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ab8a1941-921e-473d-a12e-b02d47a9452a",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2e7652dc-fad5-4527-91ab-1ad4c42c3589",
+      "name": "Webhook",
+      "webhookId": "ab8a1941-921e-473d-a12e-b02d47a9452a"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Extract resources": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Extract resources",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "062552af-ea12-4410-b8e6-b20417859d35",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "514e37121ed93fab39003008eb347c8c7abd65c0be84a7e168b982d6c27c7605"
+  },
+  "nodeGroups": [],
+  "id": "8FRr4u2NUQufOxxb",
+  "tags": []
+}

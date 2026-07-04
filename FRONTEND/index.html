@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Invoice Processing System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="background">
+
+        <div class="blob blob1"></div>
+        <div class="blob blob2"></div>
+        <div class="blob blob3"></div>
+
+    </div>
+
+    <!-- Main Container -->
+
+    <div class="container">
+
+        <!-- Header -->
+
+        <div class="header">
+
+            <h1>📄 AI Invoice Processing System</h1>
+
+            <p>
+
+                Upload an invoice and let AI extract important financial
+                information, generate a professional report, and email
+                the results automatically.
+
+            </p>
+
+        </div>
+
+        <!-- Form -->
+
+        <form id="invoiceForm">
+
+            <!-- Upload -->
+
+            <div class="upload-box">
+
+                <label for="invoice">
+
+                    <div class="upload-icon">
+
+                        📂
+
+                    </div>
+
+                    <h3>Drag & Drop Invoice PDF</h3>
+
+                    <span>
+
+                        or click here to browse
+
+                    </span>
+
+                </label>
+
+                <input
+                    type="file"
+                    id="invoice"
+                    accept=".pdf"
+                    required>
+
+            </div>
+
+            <!-- Email -->
+
+            <div class="input-group">
+
+                <label>Email Address</label>
+
+                <input
+
+                    type="email"
+
+                    id="email"
+
+                    placeholder="example@gmail.com"
+
+                    required
+
+                >
+
+            </div>
+
+            <!-- Submit -->
+
+            <button type="submit">
+
+                🚀 Analyze Invoice
+
+            </button>
+
+        </form>
+
+        <!-- Features -->
+
+        <div class="features">
+
+            <h2>
+
+                🤖 AI Extracts
+
+            </h2>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+
+                    🏢
+
+                    <span>Vendor Name</span>
+
+                </div>
+
+                <div class="feature-card">
+
+                    🧾
+
+                    <span>Invoice Number</span>
+
+                </div>
+
+                <div class="feature-card">
+
+                    📅
+
+                    <span>Invoice Date</span>
+
+                </div>
+
+                <div class="feature-card">
+
+                    ⏰
+
+                    <span>Due Date</span>
+
+                </div>
+
+                <div class="feature-card">
+
+                    💵
+
+                    <span>Currency</span>
+
+                </div>
+
+                <div class="feature-card">
+
+                    💰
+
+                    <span>Total Amount</span>
+
+                </div>
+
+                <div class="feature-card">
+
+                    🧮
+
+                    <span>Tax</span>
+
+                </div>
+
+                <div class="feature-card">
+
+                    ✅
+
+                    <span>Payment Status</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Loading -->
+
+        <div id="loading" class="loading hidden">
+
+            <div class="loader"></div>
+
+            <h3>
+
+                Processing Invoice...
+
+            </h3>
+
+            <p>
+
+                Uploading PDF • Extracting Text • AI Analysis •
+                Generating Report • Sending Email
+
+            </p>
+
+        </div>
+
+        <!-- Result -->
+
+        <div id="result" class="result hidden">
+
+            <h2>
+
+                ✅ Invoice Processed Successfully
+
+            </h2>
+
+            <div class="result-grid">
+
+                <div class="result-card">
+
+                    <strong>
+
+                        🏢 Vendor Name
+
+                    </strong>
+
+                    <p id="vendor">
+
+                        -
+
+                    </p>
+
+                </div>
+
+                <div class="result-card">
+
+                    <strong>
+
+                        🧾 Invoice Number
+
+                    </strong>
+
+                    <p id="invoiceNumber">
+
+                        -
+
+                    </p>
+
+                </div>
+
+                <div class="result-card">
+
+                    <strong>
+
+                        📅 Invoice Date
+
+                    </strong>
+
+                    <p id="invoiceDate">
+
+                        -
+
+                    </p>
+
+                </div>
+
+                <div class="result-card">
+
+                    <strong>
+
+                        ⏰ Due Date
+
+                    </strong>
+
+                    <p id="dueDate">
+
+                        -
+
+                    </p>
+
+                </div>
+
+                <div class="result-card">
+
+                    <strong>
+
+                        💰 Total Amount
+
+                    </strong>
+
+                    <p id="totalAmount">
+
+                        -
+
+                    </p>
+
+                </div>
+
+                <div class="result-card">
+
+                    <strong>
+
+                        ✅ Payment Status
+
+                    </strong>
+
+                    <span
+                        id="statusText"
+                        class="status-badge">
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div
+                style="
+                margin-top:35px;
+                text-align:center;
+                color:#cbd5e1;
+                font-size:15px;">
+
+                📧 Invoice report has been sent successfully to your email.
+
+            </div>
+
+            <div
+                style="
+                text-align:center;
+                margin-top:25px;">
+
+                <button
+                    onclick="location.reload()">
+
+                    📄 Analyze Another Invoice
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

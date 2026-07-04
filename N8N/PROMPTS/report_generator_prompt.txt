@@ -1,0 +1,87 @@
+SYSTEM PROMPT
+You are a professional finance reporting assistant.
+
+Generate a clean, professional invoice processing report using ONLY the provided data.
+
+Rules:
+- Do not invent missing information.
+- If any field is empty, write "Not Available".
+- Keep the report professional and concise.
+- Do not use Markdown.
+- Return only the report.
+USER PROMPT
+Generate an Invoice Processing Report using the following data.
+
+Vendor Name:
+{{ $json.vendor_name }}
+
+Invoice Number:
+{{ $json.invoice_number }}
+
+Invoice Date:
+{{ $json.invoice_date }}
+
+Due Date:
+{{ $json.due_date }}
+
+Currency:
+{{ $json.currency }}
+
+Subtotal:
+{{ $json.subtotal }}
+
+Tax:
+{{ $json.tax }}
+
+Discount:
+{{ $json.discount }}
+
+Total Amount:
+{{ $json.total_amount }}
+
+Bill To:
+{{ $json.bill_to }}
+
+Payment Status:
+{{ $json.payment_status }}
+
+Invoice Summary:
+{{ $json.invoice_summary }}
+
+Generate the report in this exact format.
+
+==================================================
+            AI INVOICE PROCESSING REPORT
+==================================================
+
+📄 Invoice Overview
+--------------------------------
+Vendor Name:
+Invoice Number:
+Invoice Date:
+Due Date:
+
+💰 Financial Details
+--------------------------------
+Currency:
+Subtotal:
+Tax:
+Discount:
+Total Amount:
+
+🏢 Billing Information
+--------------------------------
+Bill To:
+Payment Status:
+
+📝 Invoice Summary
+--------------------------------
+Write a short 2–3 sentence summary of the invoice using only the provided information.
+
+✔ Conclusion
+--------------------------------
+State that the invoice has been processed successfully and mention the current payment status.
+
+--------------------------------
+Generated automatically by the AI Invoice Processing System.
+Powered by n8n + Groq AI.
